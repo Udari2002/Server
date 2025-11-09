@@ -1,3 +1,7 @@
+install packages
+pip install fastapi uvicorn ultralytics opencv-python numpy python-multipart
+
+to run (in terminal)
 uvicorn api_server:app --reload --host 0.0.0.0 --port 8000
 
 too test using postman
