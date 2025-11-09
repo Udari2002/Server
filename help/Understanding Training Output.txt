@@ -1,0 +1,20 @@
+Epoch 1/100:  0%|          | 0/50 [00:00<?, ?it/s]
+Epoch 1/100: 100%|██████████| 50/50 [00:32<00:00,  1.54it/s]
+
+                 Class     Images  Instances      P      R  mAP50  mAP50-95
+                   all         80        450   0.654   0.589  0.612     0.398
+               plastic         80         75   0.720   0.650  0.688     0.445
+                 paper         80         82   0.650   0.590  0.620     0.380
+                 metal         80         78   0.680   0.610  0.640     0.410
+...
+
+Epoch 20/100: Best mAP improved from 0.612 to 0.758 🎉
+
+
+What these numbers mean:
+
+Metric	Good Value	Meaning
+P (Precision)	> 0.80	"When I say it's plastic, I'm right 80% of the time"
+R (Recall)	> 0.80	"I found 80% of all plastic items"
+mAP50	> 0.80	Overall accuracy at 50% overlap threshold
+Loss	Decreasing	Model is learning (should go down)

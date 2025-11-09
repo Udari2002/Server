@@ -1,0 +1,98 @@
+What is Fine-Tuning?
+
+Think of it like teaching a student:
+
+Pre-trained Model (yolov8n.pt):
+✅ Already knows: cars, people, animals (80 objects)
+❌ Doesn't know: specific trash types
+
+Fine-Tuning:
+✅ Keep: Knowledge about shapes, edges, colors
+🔄 Adjust: Final layers to recognize YOUR trash types
+
+
+Step 2: Collect Images (Most Important!)
+A. Take Photos
+Minimum needed:
+
+100-200 images per class
+Total: 600-1200 images recommended
+Tips for good images:
+
+✅ Different angles (top, side, tilted)
+✅ Different lighting (bright, dim, shadows)
+✅ Different backgrounds (bin, floor, table)
+✅ Different distances (close-up, far)
+✅ Multiple objects in one image
+
+❌ Avoid blurry images
+❌ Avoid only one angle
+
+folder structue
+raw_images/
+├── plastic_bottles/
+│   ├── IMG_001.jpg
+│   ├── IMG_002.jpg
+│   └── ... (100+ images)
+├── paper/
+│   ├── IMG_201.jpg
+│   └── ...
+├── metal_cans/
+├── glass/
+├── organic/
+└── ewaste/
+
+Step 3: Label Your Images (Creating Training Data)
+A. Install Labeling Tool
+
+pip install labelImg
+
+B. Start LabelImg
+labelImg "d:\Smart trash bin\Server\raw_images" "d:\Smart trash bin\Server\dataset\labels"
+
+
+C. Labeling Process
+Open labelImg
+Click "Open Dir" → Select raw_images/plastic_bottles
+For each image:
+Press W key
+Draw a box around the plastic bottle
+Type class name: plastic
+Press Ctrl+S to save
+Press D for next image
+
+
+┌─────────────────────────┐
+│  [Image of bottle]      │
+│    ┌───────────┐        │
+│    │  Plastic  │ ← Box  │
+│    │  Bottle   │        │
+│    └───────────┘        │
+└─────────────────────────┘
+
+This creates a .txt file:
+
+# bottle_001.txt
+0 0.512 0.634 0.234 0.456
+# Format: class_id x_center y_center width height
+
+Organize Dataset (YOLO Format)
+A. Create Folder Structure
+
+d:\Smart trash bin\Server\dataset\
+├── images/
+│   ├── train/         (80% of images)
+│   │   ├── img_001.jpg
+│   │   ├── img_002.jpg
+│   │   └── ...
+│   └── val/           (20% of images)
+│       ├── img_101.jpg
+│       └── ...
+└── labels/
+    ├── train/
+    │   ├── img_001.txt
+    │   ├── img_002.txt
+    │   └── ...
+    └── val/
+        ├── img_101.txt
+        └── ...
